@@ -7,3 +7,12 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Context rules (token budget)
+
+- Entrypoints: pages and routes `src/app/`; components `src/components/`; shared code `src/lib/`. The landing page is frozen: change it only on an explicit task.
+- Never read: `node_modules/` (the one exception is the Next.js guide the block above names, for the API you are about to use), `.next/`, `package-lock.json`, `coverage/`, `test-results/`, `playwright-report/`, `.env*`. Grep fixtures and logs for what you need; never open them whole.
+- Tests: one file at a time (`npx vitest run <file>`); `npm run check` and visual tests only before a PR. Long runs report only failing test names and stack traces (under 15 lines).
+- Find first: `rg -n` the exact symbol, then read only 60-100 lines around the match. Never load a file over 200 lines whole unless the task needs all of it.
+- Command output: filter to what you act on (failures, errors); never paste a full test, build or diff log into context.
+- 2-strike rule: if two fixes for the same failure fail in a row, stop editing and write a 5-line summary (goal, tried, exact failure, best guess, next step) for a fresh session or a reviewer.
